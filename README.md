@@ -13,7 +13,21 @@ reminders handled by n8n.
 - **Clerk** — authentication
 - **Convex** — data + backend logic (queries, mutations, HTTP actions)
 - **n8n** — workflow automation (self-hosted via Docker, or n8n Cloud)
-- **Tailwind CSS** — minimal styling
+- **Tailwind CSS** — design system in `components/ui.tsx` (cards, badges,
+  category icons as inline SVG, stat tiles, empty/loading states)
+
+## Design
+
+- **Landing page** (`/`): gradient hero with live tool count and a preview
+  board, how-it-works, category chips, the public name + category tool grid,
+  CTA band and footer.
+- **Signed-in app**: left sidebar shell (Browse tools, My listings, My
+  requests, Incoming requests, Admin for admins) with active states and a
+  user card; collapses to a top bar with a horizontal menu on mobile. Each
+  page has a stat header, polished cards, status badges and empty states.
+- **Auth pages** (`/sign-in`, `/sign-up`): branded split layout around
+  Clerk's components, with Clerk `appearance` themed to match (emerald
+  primary, rounded cards).
 
 ## Features
 
@@ -22,7 +36,8 @@ reminders handled by n8n.
   "Sign in to lend or borrow" button wired to Clerk.
 - **Signed-in users** can:
   - list a tool (name, category — power tools / garden / kitchen / camping /
-    cleaning / other — condition, short description), edit/pause/delete
+    cleaning / electronics / other — condition, short description),
+    edit/pause/delete
     their own listings;
   - browse all tools with availability status, filterable by category;
   - request to borrow a tool for a date range;
@@ -36,7 +51,7 @@ reminders handled by n8n.
   - `user` — create/edit/delete only their own listings, act only on
     requests involving their own tools or their own borrowing.
 - **Automation activity** is shown next to each loan in the UI
-  (e.g. "🤖 Overdue reminder sent (reminder #1) · 2 days ago").
+  (e.g. "Overdue reminder sent (reminder #1) · 2 days ago").
 
 ## Architecture
 
