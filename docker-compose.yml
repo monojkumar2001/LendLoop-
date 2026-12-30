@@ -1,0 +1,29 @@
+# Self-hosted n8n for LendLoop automation.
+# Usage: cp .env.example .env (fill real values locally), then
+#   docker compose up -d
+# n8n UI: http://localhost:5678
+# Secrets come from the environment — never commit real values.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      # Public URL Convex uses to reach the webhook. For local dev expose
+      # with a tunnel (e.g. cloudflared/ngrok) and set WEBHOOK_URL to it.
+      - WEBHOOK_URL=${WEBHOOK_URL:-http://localhost:5678/}
+      - GENERIC_TIMEZONE=UTC
+      # LendLoop integration (read by workflow Code nodes via $env)
+      - CONVEX_HTTP_URL=${CONVEX_HTTP_URL:-https://replace-me.convex.site}
+      - LENDLOOP_SHARED_SECRET=${LENDLOOP_SHARED_SECRET:-replace_me}
+      # Allow Code nodes to read the env vars above
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

@@ -1,0 +1,7 @@
+// Placeholder generated file — overwritten by `npx convex dev` / codegen.
+import { anyApi } from "convex/server";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const api: any = anyApi;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const internal: any = anyApi;
