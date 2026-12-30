@@ -1,6 +1,6 @@
 "use client";
 
-import { SignInButton, SignedIn, SignedOut } from "@clerk/nextjs";
+import { SignInButton, Show } from "@clerk/nextjs";
 import { useQuery } from "convex/react";
 import Link from "next/link";
 import { api } from "@/convex/_generated/api";
@@ -20,21 +20,21 @@ export default function HomePage() {
           Borrow what you need. Lend what you don&apos;t.
         </p>
         <div className="mt-6">
-          <SignedOut>
+          <Show when="signed-out">
             <SignInButton mode="modal">
               <button className="rounded bg-emerald-600 px-5 py-2.5 font-medium text-white">
                 Sign in to lend or borrow
               </button>
             </SignInButton>
-          </SignedOut>
-          <SignedIn>
+          </Show>
+          <Show when="signed-in">
             <Link
               href="/dashboard"
               className="rounded bg-emerald-600 px-5 py-2.5 font-medium text-white"
             >
               Browse tools
             </Link>
-          </SignedIn>
+          </Show>
         </div>
       </section>
 
